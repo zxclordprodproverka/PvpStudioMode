@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT' }
-version = '0.1.0'
+version = '0.3.0'
 group = 'studio.pvp'
 repositories { mavenCentral() }
 dependencies {

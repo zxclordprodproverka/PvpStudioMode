@@ -6,10 +6,10 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
-import javax.swing.SwingUtilities;
+
 public class Studio implements ClientModInitializer {
  public void onInitializeClient(){
   var key=KeyBindingHelper.registerKeyBinding(new KeyMapping("key.pvpstudio.open",GLFW.GLFW_KEY_K,KeyMapping.Category.register(Identifier.fromNamespaceAndPath("pvpstudio","main"))));
-  ClientTickEvents.END_CLIENT_TICK.register(client->{while(key.consumeClick()){if(client.screen==null) SwingUtilities.invokeLater(()->Editor.open(client.gameDirectory.toPath().resolve("resourcepacks"),()->client.execute(()->client.reloadResourcePacks())));}});
+  ClientTickEvents.END_CLIENT_TICK.register(client->{while(key.consumeClick()){if(client.screen==null) client.setScreen(new StudioScreen(client.gameDirectory.toPath().resolve("resourcepacks")));}});
  }
 }
